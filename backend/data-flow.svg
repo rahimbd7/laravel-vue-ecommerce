@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="1480" viewBox="0 0 3300 1480" role="img" aria-labelledby="title description">
+  <title id="title">Laravel Vue e-commerce data flow diagram</title>
+  <desc id="description">Level 1 data flow from customers, vendors, and administrators through the Vue client and Laravel API, into application services and all migrated database tables.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#466582"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#39866d"/>
+    </marker>
+    <marker id="arrow-start" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M10,0 L0,5 L10,10 z" fill="#39866d"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #20354a; }
+      .title { font-size: 39px; font-weight: 700; }
+      .subtitle { font-size: 20px; fill: #52677e; }
+      .heading { font-size: 21px; font-weight: 700; }
+      .node-title { font-size: 19px; font-weight: 700; }
+      .body { font-size: 15px; fill: #435970; }
+      .label { font-size: 14px; font-weight: 700; fill: #344d66; }
+      .boundary { fill: #fbfcfe; stroke: #b7c6d6; stroke-width: 3; }
+      .service { fill: #ffffff; stroke: #cbd6e2; stroke-width: 2; }
+      .flow { fill: none; stroke: #466582; stroke-width: 4; marker-end: url(#arrow); }
+      .readwrite { fill: none; stroke: #39866d; stroke-width: 4; marker-start: url(#arrow-start); marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+  <rect width="3300" height="1480" fill="#f5f8fc"/>
+  <text class="title" x="55" y="55">Laravel Vue E-commerce — Data Flow Diagram</text>
+  <text class="subtitle" x="58" y="93">Level 1 • external actors → Vue client → REST API → application services ↔ migrated data stores</text>
+
+  <!-- Backend boundary -->
+  <rect class="boundary" x="1370" y="145" width="1855" height="1195" rx="18"/>
+  <text class="heading" x="1400" y="182">BACKEND</text>
+
+  <!-- Flows behind the nodes -->
+  <path class="flow" d="M390 300 C450 330 455 500 500 545"/>
+  <path class="flow" d="M390 570 L500 585"/>
+  <path class="flow" d="M390 835 C450 800 455 675 500 645"/>
+  <path class="flow" d="M840 550 L930 550"/>
+  <path class="flow" d="M930 635 L840 635" style="stroke:#39866d;marker-end:url(#arrow-green)"/>
+  <path class="flow" d="M1310 590 L1400 590"/>
+  <path class="readwrite" d="M2180 690 L2280 690"/>
+  <text class="label" x="845" y="535">HTTP</text>
+  <text class="label" x="846" y="660" fill="#39866d">JSON</text>
+  <text class="label" x="1315" y="574">routes</text>
+  <text class="label" x="2183" y="672">read / write</text>
+
+  <!-- External actors -->
+  <g>
+    <rect x="60" y="240" width="330" height="120" rx="12" fill="#e8f2ff" stroke="#6690c3" stroke-width="3"/>
+    <text class="node-title" x="82" y="278">Customer / Guest</text>
+    <text class="body" x="82" y="310">Browse, wishlist, cart, checkout</text>
+    <text class="body" x="82" y="334">and view order history</text>
+  </g>
+  <g>
+    <rect x="60" y="510" width="330" height="120" rx="12" fill="#f0eafa" stroke="#9277b9" stroke-width="3"/>
+    <text class="node-title" x="82" y="548">Vendor</text>
+    <text class="body" x="82" y="580">Manage products and orders</text>
+    <text class="body" x="82" y="604">review earnings and payouts</text>
+  </g>
+  <g>
+    <rect x="60" y="775" width="330" height="120" rx="12" fill="#fff2e4" stroke="#ce9561" stroke-width="3"/>
+    <text class="node-title" x="82" y="813">Administrator</text>
+    <text class="body" x="82" y="845">Manage catalog, orders,</text>
+    <text class="body" x="82" y="869">commissions and payouts</text>
+  </g>
+
+  <!-- Client and API -->
+  <g>
+    <rect x="500" y="490" width="340" height="205" rx="14" fill="#e4f4ef" stroke="#51927d" stroke-width="3"/>
+    <text class="node-title" x="522" y="533">Vue storefront /</text>
+    <text class="node-title" x="522" y="558">dashboard</text>
+    <text class="body" x="522" y="602">Sends user actions to API;</text>
+    <text class="body" x="522" y="627">renders returned data</text>
+    <text class="body" x="522" y="666">Guest cart token uses cookie</text>
+  </g>
+  <g>
+    <rect x="930" y="490" width="380" height="205" rx="14" fill="#e7eef9" stroke="#6684aa" stroke-width="3"/>
+    <text class="node-title" x="952" y="533">Laravel REST API</text>
+    <text class="body" x="952" y="575">Routes and controllers</text>
+    <text class="body" x="952" y="600">Sanctum/auth middleware</text>
+    <text class="body" x="952" y="642">Validates and dispatches</text>
+    <text class="body" x="952" y="667">requests to services</text>
+  </g>
+
+  <!-- Processing services -->
+  <rect x="1400" y="205" width="780" height="1095" rx="14" fill="#eef3f8" stroke="#91a5ba" stroke-width="2"/>
+  <text class="heading" x="1422" y="238">Application processes</text>
+  <g>
+    <rect class="service" x="1425" y="260" width="730" height="175" rx="10"/>
+    <rect x="1425" y="260" width="12" height="175" fill="#398b78"/>
+    <text class="node-title" x="1455" y="292">1. Catalog, reviews and wishlist</text>
+    <text class="body" x="1455" y="326">Read categories, vendors, products, images and variations;</text>
+    <text class="body" x="1455" y="350">write product reviews and wishlist entries.</text>
+  </g>
+  <g>
+    <rect class="service" x="1425" y="455" width="730" height="175" rx="10"/>
+    <rect x="1425" y="455" width="12" height="175" fill="#6b89ad"/>
+    <text class="node-title" x="1455" y="487">2. CartController / CartService</text>
+    <text class="body" x="1455" y="521">Read products and variations; read/write carts and cart_items.</text>
+    <text class="body" x="1455" y="545">Merge guest cart into the signed-in user cart when available.</text>
+  </g>
+  <g>
+    <rect class="service" x="1425" y="650" width="730" height="175" rx="10"/>
+    <rect x="1425" y="650" width="12" height="175" fill="#cf9254"/>
+    <text class="node-title" x="1455" y="682">3. CheckoutService → PaymentService</text>
+    <text class="body" x="1455" y="716">Read profile/cart; create order, order_items and payment;</text>
+    <text class="body" x="1455" y="740">write transaction log and clear cart items.</text>
+  </g>
+  <g>
+    <rect class="service" x="1425" y="845" width="730" height="175" rx="10"/>
+    <rect x="1425" y="845" width="12" height="175" fill="#bc7189"/>
+    <text class="node-title" x="1455" y="877">4. OrderController / OrderService</text>
+    <text class="body" x="1455" y="911">Separate order path: read products/coupons; create orders,</text>
+    <text class="body" x="1455" y="935">items and coupon_usage; update inventory stock.</text>
+  </g>
+  <g>
+    <rect class="service" x="1425" y="1040" width="730" height="175" rx="10"/>
+    <rect x="1425" y="1040" width="12" height="175" fill="#9277b9"/>
+    <text class="node-title" x="1455" y="1072">5. Vendor / admin payout services</text>
+    <text class="body" x="1455" y="1106">Read order items and commission settings; calculate earnings;</text>
+    <text class="body" x="1455" y="1130">write payouts, vendor balances and transaction logs.</text>
+  </g>
+
+  <!-- Persisted data stores -->
+  <rect x="2280" y="205" width="920" height="1095" rx="14" fill="#edf2f8" stroke="#7187a2" stroke-width="2"/>
+  <text class="heading" x="2302" y="238">Relational database — all 31 migrated tables</text>
+  <g>
+    <rect x="2305" y="260" width="870" height="175" rx="10" fill="#e8f4f0" stroke="#78a99c" stroke-width="2"/>
+    <text class="node-title" x="2325" y="292">D1 — Identity and catalog (9)</text>
+    <text class="body" x="2325" y="326">users, profiles, vendors, categories, products, product_images,</text>
+    <text class="body" x="2325" y="350">product_variations, product_reviews, wishlists</text>
+  </g>
+  <g>
+    <rect x="2305" y="455" width="870" height="175" rx="10" fill="#eef3fa" stroke="#8ba0bc" stroke-width="2"/>
+    <text class="node-title" x="2325" y="487">D2 — Cart and orders (4)</text>
+    <text class="body" x="2325" y="521">carts, cart_items, orders, order_items</text>
+    <text class="body" x="2325" y="555">Totals and order-item snapshots</text>
+  </g>
+  <g>
+    <rect x="2305" y="650" width="870" height="175" rx="10" fill="#f8edf1" stroke="#be8293" stroke-width="2"/>
+    <text class="node-title" x="2325" y="682">D3 — Promotions and payments (4)</text>
+    <text class="body" x="2325" y="716">coupons, coupon_usage, payments, transaction_logs</text>
+    <text class="body" x="2325" y="750">Transaction references are not foreign keys</text>
+  </g>
+  <g>
+    <rect x="2305" y="845" width="870" height="175" rx="10" fill="#f1edf8" stroke="#9986b5" stroke-width="2"/>
+    <text class="node-title" x="2325" y="877">D4 — Vendor finance (3)</text>
+    <text class="body" x="2325" y="911">commission_settings, vendor_balances, vendor_payouts</text>
+    <text class="body" x="2325" y="945">Commission, balance and payout records</text>
+  </g>
+  <g>
+    <rect x="2305" y="1040" width="870" height="175" rx="10" fill="#f0f3f7" stroke="#aab7c5" stroke-width="2"/>
+    <text class="node-title" x="2325" y="1072">D5 — Laravel support tables (11)</text>
+    <text class="body" x="2325" y="1106">cache, cache_locks, sessions, password_reset_tokens,</text>
+    <text class="body" x="2325" y="1130">personal_access_tokens, jobs, job_batches, failed_jobs,</text>
+    <text class="body" x="2325" y="1154">telescope_entries, telescope_entries_tags, telescope_monitoring</text>
+  </g>
+
+  <!-- Flow direction and implementation notes -->
+  <rect x="55" y="1370" width="3190" height="82" rx="9" fill="#fff5e9" stroke="#d7a46d" stroke-width="2"/>
+  <text x="75" y="1402" font-size="15" font-weight="700" fill="#894c30">Implementation notes:</text>
+  <text x="245" y="1402" font-size="15">Payment methods are persisted locally; the inspected payment service makes no external gateway request.</text>
+  <text x="75" y="1432" font-size="15">CheckoutService and OrderService are separate flows. The OrderStatusChanged listener is registered, but no dispatch was found, so automatic payout triggering is not shown.</text>
+</svg>

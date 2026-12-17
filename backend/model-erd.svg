@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="1460" viewBox="0 0 3300 1460" role="img" aria-labelledby="title description">
+  <title id="title">Database ERD for all migrated Laravel tables</title>
+  <desc id="description">All 31 migration-created tables, including 20 Eloquent model tables and 11 Laravel support tables. Relationship arrows point from foreign keys to referenced primary or unique keys.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#466582"/>
+    </marker>
+    <marker id="arrow-model" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#bc6d42"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #20354a; }
+      .title { font-size: 39px; font-weight: 700; }
+      .subtitle { font-size: 20px; fill: #52677e; }
+      .group { font-size: 14px; font-weight: 700; fill: #edf4fb; }
+      .table { font-size: 17px; font-weight: 700; fill: #ffffff; }
+      .field { font-size: 13px; fill: #24394f; }
+      .rel { font-size: 15px; fill: #24394f; }
+      .small { font-size: 14px; fill: #52677e; }
+      .note { font-size: 15px; font-weight: 700; fill: #894c30; }
+      .card { fill: #ffffff; stroke: #c8d4e0; stroke-width: 2; }
+      .system { fill: #f0f3f7; stroke: #c0cad6; stroke-width: 2; }
+      .rule { stroke: #466582; stroke-width: 2.5; marker-end: url(#arrow); }
+      .model-rule { stroke: #bc6d42; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#arrow-model); }
+      .separator { stroke: #d7e0e9; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="3300" height="1460" fill="#f5f8fc"/>
+  <text class="title" x="48" y="52">Laravel E-commerce — Database ERD</text>
+  <text class="subtitle" x="50" y="88">31 migration-created tables: 20 Eloquent models + 11 Laravel/framework tables • arrows run FK → referenced key</text>
+  <text x="50" y="139" font-size="21" font-weight="700">Tables</text>
+  <text x="1970" y="139" font-size="21" font-weight="700">Relationship map (source FK → target key)</text>
+
+  <!-- Eloquent model tables -->
+  <g transform="translate(50 175)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#426fa8"/>
+    <text class="table" x="12" y="22">users</text><text class="group" x="290" y="21">IDENTITY</text>
+    <text class="field" x="13" y="54">id PK • uuid UNIQUE • role</text>
+    <text class="field" x="13" y="77">name • email • password • timestamps</text>
+    <text class="field" x="13" y="100">soft deletes</text>
+  </g>
+  <g transform="translate(430 175)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#426fa8"/>
+    <text class="table" x="12" y="22">profiles</text><text class="group" x="290" y="21">IDENTITY</text>
+    <text class="field" x="13" y="54">id PK • user_uuid FK → users.uuid</text>
+    <text class="field" x="13" y="77">phone • avatar • address</text>
+    <text class="field" x="13" y="100">city • state • postal_code • country</text>
+  </g>
+  <g transform="translate(810 175)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#8063a8"/>
+    <text class="table" x="12" y="22">vendors</text><text class="group" x="290" y="21">VENDOR</text>
+    <text class="field" x="13" y="54">id PK • user_uuid (indexed, not FK)</text>
+    <text class="field" x="13" y="77">business_name • business_email</text>
+    <text class="field" x="13" y="100">verification / status / commission</text>
+  </g>
+  <g transform="translate(1190 175)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#298372"/>
+    <text class="table" x="12" y="22">categories</text><text class="group" x="280" y="21">CATALOG</text>
+    <text class="field" x="13" y="54">id PK • parent_id FK → categories.id</text>
+    <text class="field" x="13" y="77">name • slug • description</text>
+    <text class="field" x="13" y="100">products • vendors through products</text>
+  </g>
+  <g transform="translate(1570 175)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#298372"/>
+    <text class="table" x="12" y="22">products</text><text class="group" x="280" y="21">CATALOG</text>
+    <text class="field" x="13" y="54">id PK • vendor_id FK → vendors.id</text>
+    <text class="field" x="13" y="77">category_id FK → categories.id (nullable)</text>
+    <text class="field" x="13" y="100">name • sku • price • stock</text>
+  </g>
+
+  <g transform="translate(50 315)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#298372"/>
+    <text class="table" x="12" y="22">product_images</text><text class="group" x="280" y="21">CATALOG</text>
+    <text class="field" x="13" y="54">id PK • product_id FK → products.id</text>
+    <text class="field" x="13" y="77">image / thumbnail / medium / large URLs</text>
+    <text class="field" x="13" y="100">is_primary • display order</text>
+  </g>
+  <g transform="translate(430 315)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#298372"/>
+    <text class="table" x="12" y="22">product_variations</text><text class="group" x="280" y="21">CATALOG</text>
+    <text class="field" x="13" y="54">id PK • product_id FK → products.id</text>
+    <text class="field" x="13" y="77">image_id FK → product_images.id (nullable)</text>
+    <text class="field" x="13" y="100">sku • attributes • price • stock</text>
+  </g>
+  <g transform="translate(810 315)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#298372"/>
+    <text class="table" x="12" y="22">product_reviews</text><text class="group" x="280" y="21">CATALOG</text>
+    <text class="field" x="13" y="54">id PK • product_id FK (nullable)</text>
+    <text class="field" x="13" y="77">user_id FK (nullable)</text>
+    <text class="field" x="13" y="100">rating • approval • review text</text>
+  </g>
+  <g transform="translate(1190 315)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#c17931"/>
+    <text class="table" x="12" y="22">carts</text><text class="group" x="280" y="21">SHOPPING</text>
+    <text class="field" x="13" y="54">id PK • user_id FK (nullable)</text>
+    <text class="field" x="13" y="77">guest_token • session_id • status</text>
+    <text class="field" x="13" y="100">subtotal • discounts • totals</text>
+  </g>
+  <g transform="translate(1570 315)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#c17931"/>
+    <text class="table" x="12" y="22">cart_items</text><text class="group" x="280" y="21">SHOPPING</text>
+    <text class="field" x="13" y="54">id PK • cart_id FK → carts.id</text>
+    <text class="field" x="13" y="77">product_id FK → products.id</text>
+    <text class="field" x="13" y="100">product_variation_id FK (nullable)</text>
+  </g>
+
+  <g transform="translate(50 455)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#c17931"/>
+    <text class="table" x="12" y="22">orders</text><text class="group" x="280" y="21">SHOPPING</text>
+    <text class="field" x="13" y="54">id PK • user_id FK → users.id</text>
+    <text class="field" x="13" y="77">vendor_id FK → users.id • coupon_id FK</text>
+    <text class="field" x="13" y="100">status • payment status • totals</text>
+  </g>
+  <g transform="translate(430 455)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#c17931"/>
+    <text class="table" x="12" y="22">order_items</text><text class="group" x="280" y="21">SHOPPING</text>
+    <text class="field" x="13" y="54">id PK • order_id FK → orders.id</text>
+    <text class="field" x="13" y="77">product_id FK → products.id</text>
+    <text class="field" x="13" y="100">product_variation_id FK (nullable)</text>
+  </g>
+  <g transform="translate(810 455)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#ae5d76"/>
+    <text class="table" x="12" y="22">coupons</text><text class="group" x="280" y="21">PROMOTIONS</text>
+    <text class="field" x="13" y="54">id PK • vendor_id FK (nullable)</text>
+    <text class="field" x="13" y="77">created_by_id (model association only)</text>
+    <text class="field" x="13" y="100">code • discount • eligibility</text>
+  </g>
+  <g transform="translate(1190 455)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#ae5d76"/>
+    <text class="table" x="12" y="22">coupon_usage</text><text class="group" x="280" y="21">PROMOTIONS</text>
+    <text class="field" x="13" y="54">id PK • coupon_id FK • user_id FK</text>
+    <text class="field" x="13" y="77">order_id FK (nullable)</text>
+    <text class="field" x="13" y="100">discount / usage timestamps</text>
+  </g>
+  <g transform="translate(1570 455)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#3e7eac"/>
+    <text class="table" x="12" y="22">payments</text><text class="group" x="280" y="21">PAYMENTS</text>
+    <text class="field" x="13" y="54">id PK • order_id FK → orders.id</text>
+    <text class="field" x="13" y="77">user_id FK → users.id</text>
+    <text class="field" x="13" y="100">amount • payment method • status</text>
+  </g>
+
+  <g transform="translate(50 595)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#795fa4"/>
+    <text class="table" x="12" y="22">commission_settings</text><text class="group" x="280" y="21">VENDOR</text>
+    <text class="field" x="13" y="54">id PK • vendor_id FK (nullable)</text>
+    <text class="field" x="13" y="77">rate • type • default flag</text>
+    <text class="field" x="13" y="100">effective_from / effective_to</text>
+  </g>
+  <g transform="translate(430 595)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#795fa4"/>
+    <text class="table" x="12" y="22">vendor_balances</text><text class="group" x="280" y="21">VENDOR</text>
+    <text class="field" x="13" y="54">id PK • vendor_id FK</text>
+    <text class="field" x="13" y="77">pending / available balance</text>
+    <text class="field" x="13" y="100">total earned / commission</text>
+  </g>
+  <g transform="translate(810 595)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#795fa4"/>
+    <text class="table" x="12" y="22">vendor_payouts</text><text class="group" x="280" y="21">VENDOR</text>
+    <text class="field" x="13" y="54">id PK • order_id FK → orders.id</text>
+    <text class="field" x="13" y="77">vendor_id FK → vendors.id</text>
+    <text class="field" x="13" y="100">amounts • payout status</text>
+  </g>
+  <g transform="translate(1190 595)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">transaction_logs</text><text class="group" x="280" y="21">AUDIT</text>
+    <text class="field" x="13" y="54">id PK • user_id FK → users.id</text>
+    <text class="field" x="13" y="77">reference_type + reference_id (no FK)</text>
+    <text class="field" x="13" y="100">action • amount • status</text>
+  </g>
+  <g transform="translate(1570 595)">
+    <rect class="card" width="350" height="125" rx="8"/>
+    <rect width="350" height="31" rx="8" fill="#c17931"/>
+    <text class="table" x="12" y="22">wishlists</text><text class="group" x="280" y="21">SHOPPING</text>
+    <text class="field" x="13" y="54">id PK • user_uuid FK → users.uuid</text>
+    <text class="field" x="13" y="77">product_id FK → products.id</text>
+    <text class="field" x="13" y="100">unique (user_uuid, product_id)</text>
+  </g>
+
+  <!-- Laravel/framework tables created by migrations but without app Eloquent models -->
+  <text x="50" y="770" font-size="18" font-weight="700" fill="#697a90">FRAMEWORK / INFRASTRUCTURE TABLES (11; no application Eloquent model)</text>
+  <g transform="translate(50 790)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">cache</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">key PK • value • expiration</text>
+  </g>
+  <g transform="translate(430 790)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">cache_locks</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">key PK • owner • expiration</text>
+  </g>
+  <g transform="translate(810 790)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">sessions</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">id PK • user_id indexed only (no FK)</text>
+    <text class="field" x="13" y="82">ip_address • payload • last_activity</text>
+  </g>
+  <g transform="translate(1190 790)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">password_reset_tokens</text><text class="group" x="280" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">email PK • token • created_at</text>
+  </g>
+  <g transform="translate(1570 790)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">personal_access_tokens</text><text class="group" x="280" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">id PK • tokenable_type / tokenable_id</text>
+    <text class="field" x="13" y="82">Sanctum morph (not a database FK)</text>
+  </g>
+  <g transform="translate(50 930)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">jobs</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">id PK • queue • payload • timing</text>
+  </g>
+  <g transform="translate(430 930)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">job_batches</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">id PK • name • job counters</text>
+  </g>
+  <g transform="translate(810 930)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">failed_jobs</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">id PK • uuid UNIQUE • queue • exception</text>
+  </g>
+  <g transform="translate(1190 930)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">telescope_entries</text><text class="group" x="275" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">sequence PK • uuid UNIQUE • batch_id</text>
+    <text class="field" x="13" y="82">type • content • created_at</text>
+  </g>
+  <g transform="translate(1570 930)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">telescope_entries_tags</text><text class="group" x="280" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">entry_uuid FK → telescope_entries.uuid</text>
+    <text class="field" x="13" y="82">tag • composite PK (entry_uuid, tag)</text>
+  </g>
+  <g transform="translate(50 1070)">
+    <rect class="system" width="350" height="125" rx="8"/><rect width="350" height="31" rx="8" fill="#697a90"/>
+    <text class="table" x="12" y="22">telescope_monitoring</text><text class="group" x="280" y="21">SYSTEM</text>
+    <text class="field" x="13" y="58">tag PK</text>
+  </g>
+
+  <!-- Relationship list: arrows identify FK owner and referenced key unambiguously. -->
+  <rect x="1960" y="155" width="1290" height="1145" rx="10" fill="#ffffff" stroke="#c8d4e0" stroke-width="2"/>
+  <line class="rule" x1="1995" y1="192" x2="2045" y2="192"/>
+  <text class="small" x="2058" y="197">migration FK</text>
+  <line class="model-rule" x1="2180" y1="192" x2="2230" y2="192"/>
+  <text class="small" x="2244" y="197">model association, not DB FK</text>
+  <text class="small" x="3120" y="197">cardinality</text>
+  <line class="separator" x1="1980" y1="211" x2="3230" y2="211"/>
+  <g class="rel">
+    <text x="1990" y="240">profiles.user_uuid</text><line class="rule" x1="2240" y1="235" x2="2295" y2="235"/><text x="2310" y="240">users.uuid</text><text x="3140" y="240">N : 1</text>
+    <text x="1990" y="269">vendors.user_uuid</text><line class="model-rule" x1="2240" y1="264" x2="2295" y2="264"/><text x="2310" y="269">users.uuid</text><text x="3140" y="269">N : 1*</text>
+    <text x="1990" y="298">categories.parent_id</text><line class="rule" x1="2240" y1="293" x2="2295" y2="293"/><text x="2310" y="298">categories.id</text><text x="3140" y="298">0..1 : N</text>
+    <text x="1990" y="327">products.vendor_id</text><line class="rule" x1="2240" y1="322" x2="2295" y2="322"/><text x="2310" y="327">vendors.id</text><text x="3140" y="327">N : 1</text>
+    <text x="1990" y="356">products.category_id</text><line class="rule" x1="2240" y1="351" x2="2295" y2="351"/><text x="2310" y="356">categories.id</text><text x="3140" y="356">0..1 : 1</text>
+    <text x="1990" y="385">product_images.product_id</text><line class="rule" x1="2240" y1="380" x2="2295" y2="380"/><text x="2310" y="385">products.id</text><text x="3140" y="385">N : 1</text>
+    <text x="1990" y="414">product_variations.product_id</text><line class="rule" x1="2240" y1="409" x2="2295" y2="409"/><text x="2310" y="414">products.id</text><text x="3140" y="414">N : 1</text>
+    <text x="1990" y="443">product_variations.image_id</text><line class="rule" x1="2240" y1="438" x2="2295" y2="438"/><text x="2310" y="443">product_images.id</text><text x="3140" y="443">0..1 : 1</text>
+    <text x="1990" y="472">product_reviews.product_id</text><line class="rule" x1="2240" y1="467" x2="2295" y2="467"/><text x="2310" y="472">products.id</text><text x="3140" y="472">0..1 : 1</text>
+    <text x="1990" y="501">product_reviews.user_id</text><line class="rule" x1="2240" y1="496" x2="2295" y2="496"/><text x="2310" y="501">users.id</text><text x="3140" y="501">0..1 : 1</text>
+    <text x="1990" y="530">carts.user_id</text><line class="rule" x1="2240" y1="525" x2="2295" y2="525"/><text x="2310" y="530">users.id</text><text x="3140" y="530">0..1 : 1</text>
+    <text x="1990" y="559">cart_items.cart_id</text><line class="rule" x1="2240" y1="554" x2="2295" y2="554"/><text x="2310" y="559">carts.id</text><text x="3140" y="559">N : 1</text>
+    <text x="1990" y="588">cart_items.product_id</text><line class="rule" x1="2240" y1="583" x2="2295" y2="583"/><text x="2310" y="588">products.id</text><text x="3140" y="588">N : 1</text>
+    <text x="1990" y="617">cart_items.product_variation_id</text><line class="rule" x1="2240" y1="612" x2="2295" y2="612"/><text x="2310" y="617">product_variations.id</text><text x="3140" y="617">0..1 : 1</text>
+    <text x="1990" y="646">orders.user_id</text><line class="rule" x1="2240" y1="641" x2="2295" y2="641"/><text x="2310" y="646">users.id (customer)</text><text x="3140" y="646">N : 1</text>
+    <text x="1990" y="675">orders.vendor_id</text><line class="rule" x1="2240" y1="670" x2="2295" y2="670"/><text x="2310" y="675">users.id (actual FK)</text><text x="3140" y="675">N : 1</text>
+    <text x="1990" y="704">orders.coupon_id</text><line class="rule" x1="2240" y1="699" x2="2295" y2="699"/><text x="2310" y="704">coupons.id</text><text x="3140" y="704">0..1 : 1</text>
+    <text x="1990" y="733">order_items.order_id</text><line class="rule" x1="2240" y1="728" x2="2295" y2="728"/><text x="2310" y="733">orders.id</text><text x="3140" y="733">N : 1</text>
+    <text x="1990" y="762">order_items.product_id</text><line class="rule" x1="2240" y1="757" x2="2295" y2="757"/><text x="2310" y="762">products.id</text><text x="3140" y="762">N : 1</text>
+    <text x="1990" y="791">order_items.product_variation_id</text><line class="rule" x1="2240" y1="786" x2="2295" y2="786"/><text x="2310" y="791">product_variations.id</text><text x="3140" y="791">0..1 : 1</text>
+    <text x="1990" y="820">coupons.vendor_id</text><line class="rule" x1="2240" y1="815" x2="2295" y2="815"/><text x="2310" y="820">vendors.id</text><text x="3140" y="820">0..1 : 1</text>
+    <text x="1990" y="849">coupons.created_by_id</text><line class="model-rule" x1="2240" y1="844" x2="2295" y2="844"/><text x="2310" y="849">users.id</text><text x="3140" y="849">0..1 : 1*</text>
+    <text x="1990" y="878">coupon_usage.coupon_id</text><line class="rule" x1="2240" y1="873" x2="2295" y2="873"/><text x="2310" y="878">coupons.id</text><text x="3140" y="878">N : 1</text>
+    <text x="1990" y="907">coupon_usage.user_id</text><line class="rule" x1="2240" y1="902" x2="2295" y2="902"/><text x="2310" y="907">users.id</text><text x="3140" y="907">N : 1</text>
+    <text x="1990" y="936">coupon_usage.order_id</text><line class="rule" x1="2240" y1="931" x2="2295" y2="931"/><text x="2310" y="936">orders.id</text><text x="3140" y="936">0..1 : 1</text>
+    <text x="1990" y="965">payments.order_id</text><line class="rule" x1="2240" y1="960" x2="2295" y2="960"/><text x="2310" y="965">orders.id</text><text x="3140" y="965">N : 1</text>
+    <text x="1990" y="994">payments.user_id</text><line class="rule" x1="2240" y1="989" x2="2295" y2="989"/><text x="2310" y="994">users.id</text><text x="3140" y="994">N : 1</text>
+    <text x="1990" y="1023">commission_settings.vendor_id</text><line class="rule" x1="2240" y1="1018" x2="2295" y2="1018"/><text x="2310" y="1023">vendors.id</text><text x="3140" y="1023">0..1 : 1</text>
+    <text x="1990" y="1052">vendor_balances.vendor_id</text><line class="rule" x1="2240" y1="1047" x2="2295" y2="1047"/><text x="2310" y="1052">vendors.id</text><text x="3140" y="1052">N : 1</text>
+    <text x="1990" y="1081">vendor_payouts.vendor_id</text><line class="rule" x1="2240" y1="1076" x2="2295" y2="1076"/><text x="2310" y="1081">vendors.id</text><text x="3140" y="1081">N : 1</text>
+    <text x="1990" y="1110">vendor_payouts.order_id</text><line class="rule" x1="2240" y1="1105" x2="2295" y2="1105"/><text x="2310" y="1110">orders.id</text><text x="3140" y="1110">N : 1</text>
+    <text x="1990" y="1139">transaction_logs.user_id</text><line class="rule" x1="2240" y1="1134" x2="2295" y2="1134"/><text x="2310" y="1139">users.id</text><text x="3140" y="1139">N : 1</text>
+    <text x="1990" y="1168">wishlists.user_uuid</text><line class="rule" x1="2240" y1="1163" x2="2295" y2="1163"/><text x="2310" y="1168">users.uuid</text><text x="3140" y="1168">N : 1</text>
+    <text x="1990" y="1197">wishlists.product_id</text><line class="rule" x1="2240" y1="1192" x2="2295" y2="1192"/><text x="2310" y="1197">products.id</text><text x="3140" y="1197">N : 1</text>
+    <text x="1990" y="1226">personal_access_tokens.tokenable</text><line class="model-rule" x1="2240" y1="1221" x2="2295" y2="1221"/><text x="2310" y="1226">users.id (Sanctum morph)</text><text x="3140" y="1226">polymorphic</text>
+    <text x="1990" y="1255">telescope_entries_tags.entry_uuid</text><line class="rule" x1="2240" y1="1250" x2="2295" y2="1250"/><text x="2310" y="1255">telescope_entries.uuid</text><text x="3140" y="1255">N : 1</text>
+    <text x="1990" y="1284">categories.vendors via products</text><line class="model-rule" x1="2240" y1="1279" x2="2295" y2="1279"/><text x="2310" y="1284">vendors.id (derived)</text><text x="3140" y="1284">N : N</text>
+  </g>
+  <text class="small" x="50" y="1245">Fields are abbreviated to keys and relationship-relevant columns. Framework table indexes and morphs are not foreign keys unless marked as such.</text>
+  <rect x="50" y="1315" width="3200" height="125" rx="9" fill="#fff5e9" stroke="#d7a46d" stroke-width="2"/>
+  <text class="note" x="72" y="1345">Important schema/model mismatch</text>
+  <text x="72" y="1373" font-size="15">orders.vendor_id is constrained to users.id (and Order::vendor() targets User), but checkout/order creation supplies products.vendor_id, which references vendors.id.</text>
+  <text x="72" y="1401" font-size="15">Vendor::orders() assumes vendors.id too. The relationship map shows the actual migration FK; these ID spaces may differ. profiles.user_uuid, vendors.user_uuid, carts.user_id,</text>
+  <text x="72" y="1427" font-size="15">and vendor_balances.vendor_id are not unique, so the database does not enforce the one-to-one cardinality exposed by some Eloquent methods.</text>
+</svg>
